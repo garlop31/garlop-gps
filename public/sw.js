@@ -1,4 +1,4 @@
-/* Service worker de Garlop GPS (version web), portée : /Garlop/gps/
+/* Service worker de Garlop GPS (version web), portée : /garlop-gps/
  *
  * - Page d'accueil : réseau d'abord (pour recevoir les mises à jour), cache si hors ligne.
  * - Fichiers de l'app (JS/CSS/polices/icônes, noms versionnés) : cache d'abord.

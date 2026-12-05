@@ -1,13 +1,13 @@
 /**
- * Copie la version web construite (dist-web/) dans le dossier ../gps du dépôt,
- * servi par GitHub Pages à l'adresse https://garlop31.github.io/Garlop/gps/.
+ * Copie la version web construite (dist-web/) dans le dossier docs/ du dépôt,
+ * servi par GitHub Pages (branche main, dossier /docs) à l'adresse https://garlop31.github.io/garlop-gps/.
  * Vérifie au passage qu'aucune clé API ne se retrouve dans les fichiers publiés.
  */
 const fs = require('fs');
 const path = require('path');
 
 const src = path.join(__dirname, '..', 'dist-web');
-const dest = path.join(__dirname, '..', '..', 'gps');
+const dest = path.join(__dirname, '..', 'docs');
 
 if (!fs.existsSync(path.join(src, 'index.html'))) {
   console.error('dist-web/index.html introuvable : lance d’abord « npm run build:web ».');
@@ -44,4 +44,6 @@ fs.writeFileSync(swPath, fs.readFileSync(swPath, 'utf8').replace('__BUILD__', bu
 
 fs.rmSync(dest, { recursive: true, force: true });
 fs.cpSync(src, dest, { recursive: true });
+// Sans ce fichier, GitHub Pages (Jekyll) ignore les dossiers commençant par « _ » comme _expo/
+fs.writeFileSync(path.join(dest, '.nojekyll'), '');
 console.log(`Version web publiée dans ${path.relative(process.cwd(), dest)} (build ${build}, ${files.length} fichiers).`);

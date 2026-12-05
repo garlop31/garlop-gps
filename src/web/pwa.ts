@@ -14,6 +14,6 @@ export function isStandalone(): boolean {
 export function registerServiceWorker() {
   if (!isWeb || typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
   if (!location.protocol.startsWith('http') || location.hostname === 'localhost') return;
-  // Chemin relatif : /Garlop/gps/sw.js, portée /Garlop/gps/ (indépendant d'Onde)
+  // Chemin relatif : /garlop-gps/sw.js, portée /garlop-gps/
   navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Service worker non enregistré', e));
 }

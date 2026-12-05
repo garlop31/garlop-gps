@@ -1,6 +1,6 @@
 # Garlop GPS — navigation GPS (React Native / Expo, plateforme HERE)
 
-> **Version web (iPhone, Android, ordinateur)** : https://garlop31.github.io/Garlop/gps/ — à ouvrir dans le
+> **Version web (iPhone, Android, ordinateur)** : https://garlop31.github.io/garlop-gps/ — à ouvrir dans le
 > navigateur, puis « Sur l'écran d'accueil ». Le **même code** servira à l'application mobile (iOS/Android) plus tard.
 
 Application de navigation en français, interface type Waze : carte plein écran en thème sombre, recherche flottante,
@@ -28,18 +28,18 @@ web, choisie automatiquement par leur extension `.web.ts(x)` :
 | `src/components/MapCanvas.web.tsx` | Carte MapLibre GL JS (même interface que la carte native) ; compte exactement les tuiles HERE |
 | `src/services/storage/storage.web.ts` | Stockage protégé : localStorage + copie IndexedDB horodatée, réparation automatique |
 | `src/services/storage/backupFile.web.ts` | Export (partage iPhone → Fichiers, ou téléchargement) et import de fichier |
-| `public/` | Page HTML, manifeste, icônes, service worker (`sw.js`, portée `/Garlop/gps/`) |
+| `public/` | Page HTML, manifeste, icônes, service worker (`sw.js`, portée `/garlop-gps/`) |
 
 **Clé API** : le dépôt étant public, la version web ne contient aucune clé. Elle se saisit dans l'écran de
 configuration, est vérifiée, puis gardée **sur l'appareil uniquement** (et dans la copie de secours).
 
 **Publier une nouvelle version** :
 ```bash
-cd gps-nav
-npm run deploy:web     # construit dans dist-web/ puis copie dans ../gps (vérifie qu'aucune clé n'y figure)
-git add ../gps && git commit -m "Publie la version web" && git push
+# à la racine du dépôt
+npm run deploy:web     # construit dans dist-web/ puis copie dans docs/ (vérifie qu'aucune clé n'y figure)
+git add docs && git commit -m "Publie la version web" && git push
 ```
-GitHub Pages sert la branche `main` : la nouvelle version est en ligne une fois le commit sur `main`.
+GitHub Pages sert le dossier `docs/` de la branche `main` : la nouvelle version est en ligne une fois le commit sur `main`.
 
 **Limites du web sur iPhone** : le GPS et la voix s'arrêtent si l'écran se verrouille ou si l'on change d'app ;
 la voix est débloquée par le bouton « Démarrer » (exigence de Safari).
@@ -81,7 +81,7 @@ mémorisé 24 h) et affiche une erreur claire si elle est **absente**, **refusé
 MapLibre contient du code natif : **Expo Go ne suffit pas**, il faut un *development build*.
 
 ```bash
-cd gps-nav
+# à la racine du dépôt
 npm install
 cp .env.example .env            # puis colle ta clé
 npx expo run:android            # ou : npx expo run:ios (macOS + Xcode)
